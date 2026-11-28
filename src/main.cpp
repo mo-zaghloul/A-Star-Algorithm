@@ -142,8 +142,12 @@ void loadMapFromFile(const string &filename) {
 }
 
 
-int main() {
-    string filename = "MapVersions/easy.txt"; // Path to the grid file
+int main(int argc, char *argv[]) {
+    // Default behaviour is unchanged: MapVersions/easy.txt is used when no
+    // argument is supplied. Passing a path as the first CLI argument lets
+    // callers (e.g. the optional GUI) pick a different map without touching
+    // the original usage described in the README.
+    string filename = (argc > 1) ? string(argv[1]) : "MapVersions/easy.txt";
     loadMapFromFile(filename);
 
     int startX = 0, startY = 0;
