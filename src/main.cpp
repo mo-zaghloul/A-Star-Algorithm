@@ -13,10 +13,10 @@ int rows = 0;
 int cols = 0;
 
 struct Node {
-    int x, y;
-    int g;
-    int h;
-    int f;
+    int x, y; // Coordinates
+    int g; // Cost from start to current node
+    int h;  // Heuristic cost from current node to goal
+    int f; // Total cost g+h    astar uses it 
     Node *parent;
 
     Node(int x, int y, int g, int h, Node *parent)
@@ -62,9 +62,9 @@ void printMap() {
 }
 
 void aStarAlgorithm(int startX, int startY, int goalX, int goalY) {
-    priority_queue<Node, vector<Node>, greater<Node> > openList;
-    vector<vector<bool> > closedList(rows, vector<bool>(cols, false));
-    vector<vector<Node *> > cameFrom(rows, vector<Node *>(cols, nullptr));
+    priority_queue<Node, vector<Node>, greater<Node> > openList; 
+    vector<vector<bool> > closedList(rows, vector<bool>(cols, false)); // closed cells
+    vector<vector<Node *> > cameFrom(rows, vector<Node *>(cols, nullptr)); // best known node per cell
 
     Node *startNode = new Node(startX, startY, 0, heuristic(startX, startY, goalX, goalY), nullptr);
     openList.push(*startNode);

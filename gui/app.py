@@ -37,6 +37,23 @@ def available_maps():
     return maps
 
 
+def parse_raw_map(map_path):
+    """
+    Read a map file the SAME way src/main.cpp's loadMapFromFile() does:
+    each line is kept only if it has at least one '0'/'1'/'S'/'E' character
+    (so the bracket-only lines in MapVersions/*.txt are dropped). This lets
+    the GUI show the unsolved grid before the algorithm has even run,
+    without touching or depending on the compiled binary.
+    """
+    grid = []
+    with open(map_path, "r") as f:
+        for line in f:
+            row = [ch for ch in line if ch in ("0", "1", "S", "E")]
+            if row:
+                grid.append(row)
+    return grid
+
+
 def parse_grid_output(stdout_text):
     """
     Turn the astar binary's printed grid into a 2D list of cells, plus a
@@ -59,6 +76,19 @@ def parse_grid_output(stdout_text):
 @app.route("/")
 def index():
     return render_template("index.html", maps=available_maps())
+
+
+@app.route("/api/map")
+def get_map():
+    """Return a map's raw, unsolved grid — no algorithm run involved."""
+    map_file = os.path.basename(request.args.get("map", "easy.txt"))
+    map_path = os.path.join(MAPS_DIR, map_file)
+
+    if not os.path.isfile(map_path):
+        return jsonify({"error": f"Map '{map_file}' not found."}), 400
+
+    grid = parse_raw_map(map_path)
+    return jsonify({"grid": grid, "map": map_file})
 
 
 @app.route("/api/run", methods=["POST"])
