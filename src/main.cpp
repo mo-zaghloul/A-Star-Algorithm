@@ -13,10 +13,10 @@ int rows = 0;
 int cols = 0;
 
 struct Node {
-    int x, y;
-    int g;
-    int h;
-    int f;
+    int x, y; // Coordinates
+    int g; // Cost from start to current node
+    int h;  // Heuristic cost from current node to goal
+    int f; // Total cost g+h    astar uses it 
     Node *parent;
 
     Node(int x, int y, int g, int h, Node *parent)
@@ -62,9 +62,9 @@ void printMap() {
 }
 
 void aStarAlgorithm(int startX, int startY, int goalX, int goalY) {
-    priority_queue<Node, vector<Node>, greater<Node> > openList;
-    vector<vector<bool> > closedList(rows, vector<bool>(cols, false));
-    vector<vector<Node *> > cameFrom(rows, vector<Node *>(cols, nullptr));
+    priority_queue<Node, vector<Node>, greater<Node> > openList; 
+    vector<vector<bool> > closedList(rows, vector<bool>(cols, false)); // closed cells
+    vector<vector<Node *> > cameFrom(rows, vector<Node *>(cols, nullptr)); // best known node per cell
 
     Node *startNode = new Node(startX, startY, 0, heuristic(startX, startY, goalX, goalY), nullptr);
     openList.push(*startNode);
@@ -142,8 +142,12 @@ void loadMapFromFile(const string &filename) {
 }
 
 
-int main() {
-    string filename = "MapVersions/easy.txt"; // Path to the grid file
+int main(int argc, char *argv[]) {
+    // Default behaviour is unchanged: MapVersions/easy.txt is used when no
+    // argument is supplied. Passing a path as the first CLI argument lets
+    // callers (e.g. the optional GUI) pick a different map without touching
+    // the original usage described in the README.
+    string filename = (argc > 1) ? string(argv[1]) : "MapVersions/easy.txt";
     loadMapFromFile(filename);
 
     int startX = 0, startY = 0;

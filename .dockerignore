@@ -1,0 +1,12 @@
+.git
+.gitignore
+docs/
+assets/
+Solutions/
+CONTRIBUTING.md
+README.md
+LICENSE
+*.o
+astar
+__pycache__/
+*.pyc

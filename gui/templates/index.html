@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A* Pathfinding Visualizer</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>A<span class="star">*</span> Pathfinding Visualizer</h1>
+    </header>
+
+    <div class="controls">
+      <label for="mapSelect">Map</label>
+      <select id="mapSelect">
+        {% for m in maps %}
+          <option value="{{ m.file }}">{{ m.label }}</option>
+        {% endfor %}
+      </select>
+      <button id="runBtn">Run A*</button>
+      <span id="status" class="status"></span>
+    </div>
+
+    <div id="gridWrap" class="grid-wrap">
+      <p class="placeholder">Loading map...</p>
+    </div>
+
+    <footer>
+      <ul class="legend">
+        <li><span class="swatch wall"></span> Obstacle</li>
+        <li><span class="swatch open"></span> Walkable</li>
+        <li><span class="swatch start"></span> Start</li>
+        <li><span class="swatch end"></span> Goal</li>
+        <li><span class="swatch path"></span> Path</li>
+      </ul>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
